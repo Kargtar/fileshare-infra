@@ -15,7 +15,7 @@ resource "helm_release" "lbc" {
     }
   })]
 
-  # czekamy na cały moduł, inaczej instalacja może ruszyć zanim powstanie jakikolwiek węzeł
+  # wait for the whole module, otherwise the install can start before any node exists
   depends_on = [module.eks]
 }
 
@@ -40,7 +40,7 @@ resource "helm_release" "argocd" {
   depends_on = [helm_release.lbc]
 }
 
-# root app (app of apps), resztę wdraża ArgoCD z repozytorium gitops
+# root app (app of apps), ArgoCD deploys the rest from the gitops repo
 resource "helm_release" "root_app" {
   name       = "root"
   repository = "https://argoproj.github.io/argo-helm"
@@ -52,7 +52,7 @@ resource "helm_release" "root_app" {
     applications = {
       root = {
         project = "default"
-        # usunięcie root appa usuwa też wszystko, co wdrożył (w tym Ingress, a przez to ALB)
+        # deleting the root app also deletes everything it deployed (including the Ingress, and with it the ALB)
         finalizers = ["resources-finalizer.argocd.argoproj.io"]
         source = {
           repoURL        = var.gitops_repo

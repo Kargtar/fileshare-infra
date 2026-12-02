@@ -14,7 +14,7 @@ variable "gitops_repo" {
 }
 
 variable "cors_origins" {
-  description = "Originy, z których przeglądarka może wysyłać i pobierać pliki bezpośrednio z S3"
+  description = "Origins from which the browser can upload and download files directly from S3"
   type        = list(string)
   default     = ["*"]
 }

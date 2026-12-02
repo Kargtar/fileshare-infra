@@ -7,7 +7,7 @@ output "bucket_name" {
 }
 
 output "backend_role_arn" {
-  description = "Adnotacja ServiceAccount backendu w fileshare-gitops"
+  description = "Annotation for the backend ServiceAccount in fileshare-gitops"
   value       = module.backend_irsa.arn
 }
 

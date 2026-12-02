@@ -13,11 +13,11 @@ module "vpc" {
   public_subnets  = ["10.0.0.0/24", "10.0.1.0/24"]
   private_subnets = ["10.0.10.0/24", "10.0.11.0/24"]
 
-  # jeden NAT wystarczy na projekt studencki, a jest taniej
+  # one NAT gateway is enough for a student project, and it's cheaper
   enable_nat_gateway = true
   single_nat_gateway = true
 
-  # po tych tagach load balancer controller wie, gdzie tworzyć ALB
+  # the load balancer controller uses these tags to know where to create the ALB
   public_subnet_tags  = { "kubernetes.io/role/elb" = 1 }
   private_subnet_tags = { "kubernetes.io/role/internal-elb" = 1 }
 }

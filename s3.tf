@@ -1,12 +1,12 @@
 data "aws_caller_identity" "current" {}
 
-# nazwy bucketów są globalne, ID konta daje unikalną i stałą nazwę
+# bucket names are global, the account ID makes the name unique and stable
 resource "aws_s3_bucket" "files" {
   bucket        = "${var.name}-files-${data.aws_caller_identity.current.account_id}"
   force_destroy = true
 }
 
-# metadane w Valkey wygasają po 7 dniach, pliki znikają dzień później
+# metadata in Valkey expires after 7 days, files are deleted a day later
 resource "aws_s3_bucket_lifecycle_configuration" "files" {
   bucket = aws_s3_bucket.files.id
 

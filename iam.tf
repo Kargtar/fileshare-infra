@@ -1,4 +1,4 @@
-# pod backendu dostaje dostęp do bucketu przez IRSA
+# the backend pod gets access to the bucket through IRSA
 module "backend_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
   version = "~> 6.0"
