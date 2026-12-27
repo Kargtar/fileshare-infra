@@ -18,9 +18,9 @@ The ALB and the apps themselves come from the gitops repository.
 | `versions.tf` | Providers: `aws` and `helm`, which logs in to the new cluster with `aws eks get-token` |
 | `variables.tf` | `region`, `name`, `gitops_repo`, `cors_origins`, all with default values |
 | `vpc.tf` | VPC `10.0.0.0/16`, 2 public and 2 private subnets across 2 zones, internet gateway, 1 NAT gateway |
-| `eks.tf` | EKS 1.37, node group (2× t3.medium in private subnets), vpc-cni, coredns, kube-proxy |
+| `eks.tf` | EKS 1.37, node group (2× t3.medium in private subnets), vpc-cni, coredns, kube-proxy, EBS CSI driver |
 | `s3.tf` | Bucket for the files: deletion after 8 days, CORS for uploads straight from the browser |
-| `iam.tf` | IRSA roles for the backend (`s3:GetObject`/`PutObject` on the bucket) and for the LB controller |
+| `iam.tf` | IRSA roles for the backend (`s3:GetObject`/`PutObject` on the bucket), the LB controller and the EBS CSI driver |
 | `addons.tf` | Helm: AWS Load Balancer Controller, metrics-server, ArgoCD, root app (`argocd-apps`) |
 | `outputs.tf` | `cluster_name`, `bucket_name`, `backend_role_arn`, `kubeconfig_command` |
 
@@ -140,6 +140,7 @@ has created an Ingress (and the LB controller an ALB), you have to delete the ro
 ```sh
 kubectl -n argocd delete application root   # cascades to the apps and their resources, including the Ingress
 aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'   # wait until k8s-fileshar-… is gone
+kubectl get pv   # wait until the Valkey disk is gone too, otherwise it stays in AWS
 tofu destroy
 ```
 

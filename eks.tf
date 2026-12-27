@@ -15,6 +15,8 @@ module "eks" {
     coredns    = {}
     kube-proxy = {}
     vpc-cni    = { before_compute = true }
+    # creates the disk for Valkey
+    aws-ebs-csi-driver = { service_account_role_arn = module.ebs_csi_irsa.arn }
   }
 
   eks_managed_node_groups = {
