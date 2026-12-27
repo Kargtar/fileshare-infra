@@ -7,7 +7,7 @@ część AWS (VPC, EKS, S3, IAM) i instaluje ArgoCD z root appem wskazującym na
 w fileshare-gitops. Resztę wdraża już ArgoCD.
 
 Ruch z internetu trafia na ALB, który kieruje `/` do frontendu, a `/api` do backendu (z Valkey
-na metadane). Pliki nie przechodzą przez klaster: backend wydaje presigned URL-e, a przeglądarka
+na konta i metadane). Pliki nie przechodzą przez klaster: backend wydaje presigned URL-e, a przeglądarka
 wysyła i pobiera pliki bezpośrednio z S3. Tofu tworzy VPC, EKS, S3, IAM i ArgoCD. ALB i same
 aplikacje pochodzą z repozytorium gitops.
 
